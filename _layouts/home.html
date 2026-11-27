@@ -1,0 +1,58 @@
+---
+layout: default
+---
+{%- assign books = site.pages | where_exp: "p", "p.book" | sort: "files" | reverse -%}
+<section class="hero">
+  <div class="hero-main">
+    <h1>{{ site.title }}</h1>
+    <p>{{ site.description }}</p>
+    <div class="stats">
+      <span><strong>{{ books.size }}</strong> 个目录</span>
+      {% assign t = 0 %}{% for b in books %}{% assign t = t | plus: b.kinds %}{% endfor %}
+      <span><strong>{{ t }}</strong> 个品种</span>
+      {% assign f = 0 %}{% for b in books %}{% assign f = f | plus: b.files %}{% endfor %}
+      <span><strong>{{ f }}</strong> 个文件</span>
+    </div>
+  </div>
+
+  {% include qr.html %}
+</section>
+
+<div class="toolbar">
+  <input id="q" type="search" placeholder="搜索书名 / 丛书 / 医家…" autocomplete="off">
+  <span id="count" class="muted"></span>
+</div>
+
+<ul class="cards" id="cards">
+  {% for b in books %}
+  <li class="card" data-key="{{ b.title | escape }} {{ b.desc | escape }}">
+    <a class="card-link" href="{{ b.url | relative_url }}">
+      <h2>{{ b.title }}</h2>
+      <p class="card-desc">{{ b.desc }}</p>
+      <p class="card-num">
+        {% if b.kinds > 0 %}<span>{{ b.kinds }} 种</span>{% endif %}
+        {% if b.files > 0 %}<span>{{ b.files }} 个文件</span>{% endif %}
+      </p>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+
+<script>
+(function () {
+  var q = document.getElementById('q'),
+      cards = [].slice.call(document.querySelectorAll('#cards .card')),
+      count = document.getElementById('count');
+  function run() {
+    var kw = (q.value || '').trim().toLowerCase(), n = 0;
+    cards.forEach(function (c) {
+      var hit = !kw || c.dataset.key.toLowerCase().indexOf(kw) > -1;
+      c.style.display = hit ? '' : 'none';
+      if (hit) n++;
+    });
+    count.textContent = kw ? '命中 ' + n + ' 个目录' : '共 ' + n + ' 个目录';
+  }
+  q.addEventListener('input', run);
+  run();
+})();
+</script>

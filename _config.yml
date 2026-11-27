@@ -1,0 +1,57 @@
+# ---------- 基本信息 ----------
+title: 岐黄书库
+tagline: 中医古籍与名家全集电子书目录
+description: 中医古籍、名家全集、临床丛书的电子书目录索引，按目录浏览，逐本查阅。
+author: 黄熙媛
+lang: zh-CN
+timezone: Asia/Shanghai
+
+# ---------- 地址 ----------
+# 仓库：jilieryuyi/tcm-books，属于项目站点（仓库名 ≠ jilieryuyi.github.io）
+# 访问地址：https://jilieryuyi.github.io/tcm-books/
+url: "https://jilieryuyi.github.io"
+baseurl: "/tcm-books"
+
+# 如果以后把仓库改名为 jilieryuyi.github.io（用户站点），把 baseurl 改成 ""
+
+# ---------- 构建设置 ----------
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+encoding: utf-8
+future: true
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+
+feed:
+  path: feed.xml
+
+# ---------- 页面默认值 ----------
+# 根目录下每一篇书目录 Markdown 都自带 front matter（title/book/kinds/files），
+# 这里统一套上 book 布局，不用逐个写 layout。
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: book
+
+# ---------- 排除不参与构建的内容 ----------
+exclude:
+  - .git
+  - .github
+  - _site
+  - .jekyll-cache
+  - node_modules
+  - vendor
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - "*.zip"
+
+# ---------- 输出 ----------
+keep_files:
+  - .git
